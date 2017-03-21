@@ -7,7 +7,7 @@ The algorithm first scales the PV system such that the expected annual generatio
 Next, the algorithm simulates the energy storage system over three years which is shown on the right. This configuration is considered unstable since the energy stored continues to decrease. Next, the algorithm increases the PV system size and simulates the energy storage system again. Note, on the graph, the year starts and ends in the Summer.
 ![](http://i.imgur.com/Vcxc258.png)
 The graph on the right shows the energy stored over three years after scaling the PV system by 2%. This configuration is still unstable since the energy stored continues to decrease. Next, the algorithm increases the PV system size and simulates the energy storage system again.
-![](http://i.imgur.com/NndMums.png)
+![](http://i.imgur.com/ie6oZTM.png)
 The graph below shows the energy stored over three years after scaling the PV system by 4%. This configuration is considered stable since the energy stored completes the same cycle each year.
 
 The amplitude of this plot specifies the required energy storage capacity for this PV system size. 
