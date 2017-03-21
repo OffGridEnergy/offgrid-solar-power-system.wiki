@@ -1,19 +1,21 @@
 Welcome to the offgrid-solar-power-system wiki!
 ![](http://i.imgur.com/PVMhQOt.png)
 This wiki describes how the algorithm computes how much solar power vs how much energy storage is required for an off-grid renewable power system. The algorithm requires the expected time-series power demand of the building/grid. The algorithm also requires the expected time-series power output of the solar panels.
+
+As an example, the algorithm is illustrated for a commercial building in San Diego. The expected time-series power demand of the building was obtained from [OpenEI](https://en.openei.org/datasets/dataset/commercial-and-residential-hourly-load-profiles-for-all-tmy3-locations-in-the-united-states), and the expected time-series power output of the solar panels was obtained from [PVWatts](http://pvwatts.nrel.gov/). 
 ![](http://i.imgur.com/NndMums.png)
 The algorithm first scales the PV system such that the expected annual generation is equal to the expected annual consumption of the building which is 17,338 kWh for this example.
 
-Next, the algorithm simulates the energy storage system over three years which is shown on the right. This configuration is considered unstable since the energy stored continues to decrease. Next, the algorithm increases the PV system size and simulates the energy storage system again. Note, on the graph, the year starts and ends in the Summer.
+Next, the algorithm simulates the energy storage system over three years which is shown on the right. This configuration is considered **unstable** since the energy stored continues to decrease. Next, the algorithm increases the PV system size and simulates the energy storage system again. Note, on the graph, the year starts and ends in the Summer.
 ![](http://i.imgur.com/Vcxc258.png)
-The graph on the right shows the energy stored over three years after scaling the PV system by 2%. This configuration is still unstable since the energy stored continues to decrease. Next, the algorithm increases the PV system size and simulates the energy storage system again.
+This graph shows the energy stored over three years after scaling the PV system by 2%. This configuration is still **unstable** since the energy stored continues to decrease. Next, the algorithm increases the PV system size and simulates the energy storage system again.
 ![](http://i.imgur.com/ie6oZTM.png)
-The graph below shows the energy stored over three years after scaling the PV system by 4%. This configuration is considered stable since the energy stored completes the same cycle each year.
+This graph shows the energy stored over three years after scaling the PV system by 4%. This configuration is considered **stable** since the energy stored completes the same cycle each year.
 
 The amplitude of this plot specifies the required energy storage capacity for this PV system size. 
 
-Then, the algorithm continues increasing the PV system and calculates the required battery storage capacity each time. However, after the system becomes stable, the algorithm limits the energy stored to a maximum value.
+Then, the algorithm continues increasing the PV system and calculates the required battery storage capacity each time. However, after stability is achieved, the algorithm limits the energy stored to a maximum value.
 ![](http://i.imgur.com/YLkkAlW.png)
 This graph shows the energy stored over three years after scaling by 10%. The amplitude of this graph is 1190kWh which specifies the required energy storage capacity for this PV system size.
 ![](http://i.imgur.com/9FtlX0P.png)
-The result shows an inverse relationship between energy storage and PV system size. The figure on the right shows the price of each configuration.
+The figure on the left shows an inverse relationship between the required energy storage capacity and the PV system size. The figure on the right shows the price of each configuration.
